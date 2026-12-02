@@ -144,6 +144,7 @@ export default function AdminGalleryPage() {
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open(method, url);
+        xhr.withCredentials = true;
         xhr.upload.onprogress = (e) => { if (e.lengthComputable) setImgProgress(Math.round(e.loaded / e.total * 100)); };
         xhr.onload = () => { xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Error ${xhr.status}`)); };
         xhr.onerror = () => reject(new Error("Network error — is the backend running?"));
@@ -182,6 +183,7 @@ export default function AdminGalleryPage() {
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open(method, url);
+        xhr.withCredentials = true;
         xhr.upload.onprogress = (e) => { if (e.lengthComputable) setVidProgress(Math.round(e.loaded / e.total * 100)); };
         xhr.onload = () => { xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Error ${xhr.status}`)); };
         xhr.onerror = () => reject(new Error("Network error — is the backend running?"));
