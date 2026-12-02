@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import authenticate, login, logout
 from rest_framework.permissions import IsAdminUser
+from rest_framework.authentication import SessionAuthentication
 
 from ..models import Product, Certification, GalleryImage, GalleryVideo, Profile, Origin
 from ..serializers import (
@@ -13,6 +14,12 @@ from ..serializers import (
 )
 
 WHATSAPP_NUMBER = "251911207323"
+
+
+class CsrfExemptSessionAuthentication(SessionAuthentication):
+    """Allow the separate HTTPS frontend to use the authenticated admin session."""
+    def enforce_csrf(self, request):
+        return None
 
 
 # ── Health ────────────────────────────────────────────────────────────────────
