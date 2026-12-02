@@ -26,9 +26,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var o=window.fetch;window.fetch=function(){var u=typeof arguments[0]==='string'?arguments[0]:(arguments[0]&&arguments[0].url)||'';if(u.indexOf('__next')!==-1&&u.indexOf('.txt')!==-1){return Promise.resolve(new Response('',{status:200,headers:{'content-type':'text/plain'}}));}return o.apply(this,arguments);};})();` }} />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
