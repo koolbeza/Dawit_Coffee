@@ -1,0 +1,8 @@
+# Query: const params = useSearchParams();
+# ContextLines: 1
+
+1 result - 1 file
+
+app\admin\login\page.tsx:
+  28    const router = useRouter();
+  30    const [email,        setEmail]        = useState("");

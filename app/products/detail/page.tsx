@@ -234,8 +234,8 @@ function ProductDetail() {
 
 export default function ProductDetailPage() {
   return (
-    <Suspense>
-      <ProductDetail />
-    </Suspense>
+    <Suspense fallback={<div className="min-h-screen" />}>
+  <ProductDetail />
+</Suspense>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Lock, Mail, Eye, EyeOff } from "lucide-react";
 
 const AUTH_KEY = "ddtcec_admin_auth";
@@ -26,7 +26,7 @@ const C = {
 
 function LoginForm() {
   const router = useRouter();
-  const params = useSearchParams();
+  
   const [email,        setEmail]        = useState("");
   const [password,     setPassword]     = useState("");
   const [error,        setError]        = useState("");
@@ -46,7 +46,7 @@ function LoginForm() {
       setLoading(false);
       if (res.ok) {
         localStorage.setItem(AUTH_KEY, "1");
-        router.replace(params.get("from") ?? "/admin");
+        router.replace("/admin");
       } else {
         const data = await res.json().catch(() => ({}));
         setError(data.detail ?? data.error ?? "Invalid email or password.");
@@ -182,16 +182,7 @@ export default function AdminLoginPage() {
             </p>
           </div>
 
-          <Suspense
-            fallback={
-              <div
-                className="h-32 animate-pulse rounded-xl"
-                style={{ background: C.inputBorder }}
-              />
-            }
-          >
-            <LoginForm />
-          </Suspense>
+          <LoginForm />
         </div>
 
       </div>
