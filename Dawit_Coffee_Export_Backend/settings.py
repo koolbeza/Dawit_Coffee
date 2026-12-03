@@ -131,11 +131,16 @@ CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
         'CORS_ALLOWED_ORIGINS',
-        'http://127.0.0.1:3000,http://localhost:3000',
+        'http://127.0.0.1:3000,http://localhost:3000,https://dawitcoffee.com,https://www.dawitcoffee.com',
     ).split(',')
     if origin.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://dawitcoffee.com',
+    'https://www.dawitcoffee.com',
+]
 
 # The admin session is sent from the frontend domain to the API subdomain.
 SESSION_COOKIE_SAMESITE = 'Lax'
