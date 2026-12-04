@@ -9,15 +9,19 @@ class OriginSerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(serializers.ModelSerializer):
+    image_file = serializers.ImageField(source='image', required=False, allow_null=True)
+
     class Meta:
         model = Product
-        fields = '__all__'
+        fields = ('id', 'product_name', 'product_origin', 'altitude', 'process', 'flavor_notes', 'description', 'image_file', 'created_at')
 
 
 class CertificationSerializer(serializers.ModelSerializer):
+    image_file = serializers.ImageField(source='image', required=False, allow_null=True)
+
     class Meta:
         model = Certification
-        fields = '__all__'
+        fields = ('id', 'name', 'description', 'image_file')
 
 
 class GalleryImageSerializer(serializers.ModelSerializer):
