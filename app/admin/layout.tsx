@@ -127,7 +127,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   async function handleLogout() {
     setLoggingOut(true);
     const API = process.env.NEXT_PUBLIC_API_URL ?? "";
-    try { await fetch(`${API}/api/auth/logout`, { method: "POST" }); } catch {}
+    try { await fetch(`${API}/api/auth/logout`, { method: "POST", credentials: "include" }); } catch {}
     localStorage.removeItem(AUTH_KEY);
     router.replace("/admin/login");
   }

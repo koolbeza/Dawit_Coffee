@@ -60,6 +60,10 @@ def product_update(request, pk):
         product = Product.objects.get(pk=pk)
     except Product.DoesNotExist:
         return Response({'error': 'Not found'}, status=status.HTTP_404_NOT_FOUND)
+    if request.data.get('remove_image') == 'true':
+        product.image.delete(save=False)
+        product.image = None
+        product.save(update_fields=['image'])
     serializer = ProductSerializer(product, data=request.data, partial=True, context={'request': request})
     if serializer.is_valid():
         serializer.save()

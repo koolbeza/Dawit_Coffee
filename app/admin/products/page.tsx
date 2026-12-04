@@ -196,6 +196,7 @@ export default function AdminProductsPage() {
   const [selectedOrigins, setSelectedOrigins] = useState<string[]>([]);
   const [originsOpen,     setOriginsOpen]     = useState(false);
   const [imageFile,       setImageFile]       = useState<File | null>(null);
+  const [removeImage,     setRemoveImage]     = useState(false);
   const [saving,          setSaving]          = useState(false);
   const [uploadProgress,  setUploadProgress]  = useState(0);
   const [error,           setError]           = useState("");
@@ -232,12 +233,12 @@ export default function AdminProductsPage() {
   }, []);
 
   function openAdd() {
-    setForm(EMPTY); setImageFile(null); setSelected(null);
+    setForm(EMPTY); setImageFile(null); setRemoveImage(false); setSelected(null);
     setSelectedOrigins([]); setError(""); setOriginsOpen(false); setModal("add");
   }
   function openEdit(p: Product) {
     setForm({ product_name: p.product_name, product_origin: p.product_origin, altitude: p.altitude, process: p.process, flavor_notes: p.flavor_notes, description: p.description, image_file: p.image_file });
-    setImageFile(null); setSelected(p); setError(""); setOriginsOpen(false);
+    setImageFile(null); setRemoveImage(false); setSelected(p); setError(""); setOriginsOpen(false);
     setSelectedOrigins(p.product_origin ? p.product_origin.split(",").map((s) => s.trim()).filter(Boolean) : []);
     setModal("edit");
   }
@@ -251,13 +252,13 @@ export default function AdminProductsPage() {
     if (!tr) return;
     setAddingOrigin(true);
     try {
-      const res = await fetch(`${API}/api/origins/create`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: tr }) });
+      const res = await fetch(`${API}/api/origins/create`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: tr }) });
       if (res.ok) { await loadOrigins(); setSelectedOrigins((p) => [...p, tr]); setNewOriginInput(""); }
     } catch { /**/ } finally { setAddingOrigin(false); }
   }
 
   async function deleteOrigin(id: number) {
-    try { await fetch(`${API}/api/origins/delete/${id}`, { method: "DELETE" }); setOrigins((p) => p.filter((o) => o.id !== id)); } catch { /**/ }
+    try { await fetch(`${API}/api/origins/delete/${id}`, { method: "DELETE", credentials: "include" }); setOrigins((p) => p.filter((o) => o.id !== id)); } catch { /**/ }
   }
 
   async function save() {
@@ -268,6 +269,7 @@ export default function AdminProductsPage() {
       (["product_name", "altitude", "process", "flavor_notes", "description"] as const).forEach((k) => body.append(k, form[k] ?? ""));
       body.append("product_origin", selectedOrigins.join(", "));
       if (imageFile) body.append("image_file", imageFile);
+      if (modal === "edit" && removeImage) body.append("remove_image", "true");
       const url = modal === "edit" ? `${API}/api/products/update/${selected!.id}` : `${API}/api/products/create`;
       const method = modal === "edit" ? "PUT" : "POST";
       await new Promise<void>((resolve, reject) => {
@@ -287,7 +289,7 @@ export default function AdminProductsPage() {
   async function confirmDelete(id: number) {
     setDeleteError("");
     try {
-      const res = await fetch(`${API}/api/products/delete/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API}/api/products/delete/${id}`, { method: "DELETE", credentials: "include" });
       if (!res.ok) { setDeleteError(await parseError(res)); return; }
       setDeleteId(null); await load();
     } catch { setDeleteError("Network error."); }
@@ -560,7 +562,15 @@ export default function AdminProductsPage() {
                       {imageFile ? imageFile.name : "Choose image…"}
                     </button>
                     {modal === "edit" && form.image_file && !imageFile && (
-                      <p className="text-xs" style={{ color: C.textMuted }}>Current image kept unless replaced.</p>
+                      <>
+                        <p className="text-xs" style={{ color: C.textMuted }}>Current image kept unless replaced.</p>
+                        <button type="button" onClick={() => setRemoveImage((v) => !v)}
+                          className="flex items-center gap-1 text-xs font-medium"
+                          style={{ color: removeImage ? C.danger : C.textMuted }}
+                        >
+                          <Trash2 className="h-3 w-3" /> {removeImage ? "Image will be removed" : "Remove current image"}
+                        </button>
+                      </>
                     )}
                   </div>
                 </div>

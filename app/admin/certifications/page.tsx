@@ -102,7 +102,7 @@ export default function AdminCertificationsPage() {
   async function confirmDelete(id: number) {
     setDeleteError("");
     try {
-      const res = await fetch(`${API}/api/certifications/delete/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API}/api/certifications/delete/${id}`, { method: "DELETE", credentials: "include" });
       if (!res.ok) { setDeleteError(await parseError(res)); return; }
       setDeleteId(null); await load();
     } catch { setDeleteError("Network error."); }

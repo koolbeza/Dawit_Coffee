@@ -158,7 +158,7 @@ export default function AdminGalleryPage() {
   async function confirmDeleteImg(id: number) {
     setDeleteImgError("");
     try {
-      const res = await fetch(`${API}/api/gallery/delete/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API}/api/gallery/delete/${id}`, { method: "DELETE", credentials: "include" });
       if (!res.ok) { setDeleteImgError(await parseError(res)); return; }
       setDeleteImgId(null); await loadImages();
     } catch { setDeleteImgError("Network error — is the backend running?"); }
@@ -197,7 +197,7 @@ export default function AdminGalleryPage() {
   async function confirmDeleteVid(id: number) {
     setDeleteVidError("");
     try {
-      const res = await fetch(`${API}/api/gallery-videos/delete/${id}`, { method: "DELETE" });
+      const res = await fetch(`${API}/api/gallery-videos/delete/${id}`, { method: "DELETE", credentials: "include" });
       if (!res.ok) { setDeleteVidError(await parseError(res)); return; }
       setDeleteVidId(null); await loadVideos();
     } catch { setDeleteVidError("Network error — is the backend running?"); }
